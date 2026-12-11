@@ -41,7 +41,8 @@ public class GameView extends View {
         vibrator=(Vibrator)context.getSystemService(Context.VIBRATOR_SERVICE);
         // Start on the title screen; the player begins the first level by tapping PLAY.
     }
-    public void release(){try{tones.release();}catch(Exception ignored){}}\n    public void pauseGame(){busy=true;}
+    public void release(){try{tones.release();}catch(Exception ignored){}}
+    public void pauseGame(){busy=true;}
     public void resumeGame(){if(screen==1)busy=false;invalidate();}
     private void newLevel(){
         score=0;moves=Math.max(18,25-Math.min(level-1,7));target=500+Math.min(level-1,20)*150;

@@ -39,7 +39,7 @@ public class GameView extends View {
         level=Math.max(1,prefs.getInt("level",1));
         tones=new ToneGenerator(AudioManager.STREAM_MUSIC,65);
         vibrator=(Vibrator)context.getSystemService(Context.VIBRATOR_SERVICE);
-        newLevel();
+        // Start on the title screen; the player begins the first level by tapping PLAY.
     }
     public void release(){try{tones.release();}catch(Exception ignored){}}\n    public void pauseGame(){busy=true;}
     public void resumeGame(){if(screen==1)busy=false;invalidate();}
@@ -137,7 +137,7 @@ public class GameView extends View {
     }
     private void finishTurn(){
         busy=false;
-        if(score>=target){screen=2;playTone(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD);prefs.edit().putInt("level",Math.min(100,level+1)).apply();}
+        if(score>=target){screen=2;playTone(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD);}
         else if(moves<=0){screen=3;playTone(ToneGenerator.TONE_PROP_NACK);}
         invalidate();
     }
